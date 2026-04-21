@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades en Quito | CSH InmobiliariaEC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="estilos/estilos.css" rel="stylesheet">
+</head>
+
+<body>
+    <!--SECCION1: CABECERA-->
+    <header class="cabecera py-3">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-md-4"><h2 class="logo">CSH Inmobiliaria</h2></div>
+                <div class="col-md-8 text-md-end mt-2 mt-md-0">
+                    <nav class="menu">
+                        <a href="#portada" class="text-decoration-none me-3 inicio">Inicio</a>
+                        <a href="#zonas" class="text-decoration-none me-3">Zonas</a>
+                        <a href="#propiedades" class="text-decoration-none me-3">Propiedades</a>
+                        <a href="#contacto" class="btn btn-sm botoncontactar" style="color: black;">Contactar</a>
+                    </nav>
+                </div>
+
+            </div>
+        </div>
+    </header> <!--CIERRE SECCION CABECERA-->
+
+    <!--SECCION2: PORTADA-->
+    <div id="portada" class="portada">
+        <div id="carrusel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner galeria">
+
+                <div class="carousel-item active">
+                    <img src="img/portada1.jpeg" class="d-block w-100 fondo" alt="Departamentos en La Carolina">
+                    <div class="carousel-caption d-flex flex-column align-items-start justify-content-center leyenda">
+                        <h1 class="principal">Vive en el corazón de Quito</h1>
+                        <p class="descripcion">Departamentos modernos frente al parque. Desde USD 85,000.</p>
+                        <a href="#propiedades" class="btn btn-lg boton-dorado">Ver propiedades disponibles</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="img/portada2.jpeg" class="d-block w-100 fondo" alt="Casas en Cumbaya">
+                    <div class="carousel-caption d-flex flex-column align-items-start justify-content-center leyenda">
+                        <h1 class="principal">El estilo de vida que mereces</h1>
+                        <p class="descripcion">Casas y condominios en Cumbaya. Naturaleza y ciudad a la vez.</p>
+                        <a href="#zonas" class="btn btn-lg boton-dorado">Explorar zonas</a>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="img/portada3.jpeg" class="d-block w-100 fondo" alt="Penthouse en Gonzalez Suarez">
+                    <div class="carousel-caption d-flex flex-column align-items-start justify-content-center leyenda">
+                        <h1 class="principal">Exclusividad en las alturas</h1>
+                        <p class="descripcion">Penthouses y suites con vista panoramica a Quito. Desde USD 180,000.</p>
+                        <a href="#contacto" class="btn btn-lg boton-dorado">Agendar visita</a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+
+        </div>
+
+        <!--SECCION3: BUSQUEDA-->
+        <div class="buscador shadow-lg">
+            <div class="container">
+                <div class="row g-2 align-items-end py-3">
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold" style="color: black;">Zona</label>
+                        <select class="form-select form-select-sm" id="filtrozonas" name="filtrozonas">
+                            <option value="">Todas las zonas</option>
+                            <option value="carolina">La Carolina</option>
+                            <option value="suarez">Gonzalez Suarez</option>
+                            <option value="cumbaya">Cumbaya</option>
+                            <option value="chillos">Valle de los Chillos</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold" style="color: black;">Tipo</label>
+                        <select class="form-select form-select-sm" id="filtrotipo" name="filtrotipo">
+                            <option value="">Departamento o casa</option>
+                            <option value="departamento">Departamento</option>
+                            <option value="casa">Casa</option>
+                            <option value="penthouse">Penthouse</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold" style="color: black;">Presupuesto máximo</label>
+                        <select class="form-select form-select-sm" id="filtropresupuesto" name="filtropresupuesto">
+                            <option value="">Sin límite</option>
+                            <option value="100000">Hasta USD 100,000</option>
+                            <option value="200000">Hasta USD 200,000</option>
+                            <option value="400000">Hasta USD 400,000</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <button class="btn btn-sm w-100 boton-dorado" id="buscar">
+                            <ion-icon name="search-outline" class="me-1"></ion-icon> Buscar </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    
+    </div> <!--CIERRE SECCION PORTADA-->
+
+    <!--SECCION4: ZONAS DESTACADAS-->
+    <div id="zonas" class="py-5 fondocrema">
+        <div class="container">
+
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="encabezado" style="color: black;">Zonas destacadas</h2>
+                    <p class="text-muted">Descubre las mejores ubicaciones para vivir o invertir en Quito</p>
+                    <div class="divisor mx-auto"></div>
+                </div>
+            </div>
+
+            <!--CARRUSEL ZONAS-->
+            <div id="carruselZonas" class="carousel slide" data-bs-ride="false">
+                <div class="carousel-inner">
+
+                    <!--CARRUSEL1-->
+                    <div class="carousel-item active">
+                        <div class="row g-4">
+
+                            <!--LACAROLINA-->
+                            <div class="col-12 col-md-6">
+                                <div class="card tarjeta h-100 border-0">
+                                <img src="img/lacarolina.jpeg" class="card-img-top imagen" alt="La Carolina">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><ion-icon name="location-outline" class="me-2 icono-dorado"></ion-icon> La Carolina</h5>
+                                        <p class="card-text text-muted small">
+                                            Zona residencial con acceso directo al parque más grande de Quito.
+                                            Ideal para familias y profesionales.</p>
+                                        <p class="precio fw-bold mb-3">Desde USD 85,000</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--GONZALEZSUAREZ-->
+                            <div class="col-12 col-md-6">
+                                <div class="card tarjeta h-100 border-0">
+                                <img src="img/gonzalezsuarez.jpeg" class="card-img-top imagen" alt="Gonzalez Suarez">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><ion-icon name="location-outline" class="me-2 icono-dorado"></ion-icon> Gonzalez Suarez</h5>
+                                        <p class="card-text text-muted small">
+                                            Sector exclusivo con vistas unicas a los valles. Proyectos de alto
+                                            standing y amenidades de lujo.</p>
+                                        <p class="precio fw-bold mb-3">Desde USD 180,000</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!--CARRUSEL2-->
+                    <div class="carousel-item">
+                        <div class="row g-4">
+
+                            <!--CUMBAYA-->
+                            <div class="col-12 col-md-6">
+                                <div class="card tarjeta h-100 border-0">
+                                    <img src="img/cumbaya.jpeg" class="card-img-top imagen" alt="Cumbaya">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><ion-icon name="location-outline" class="me-2 icono-dorado"></ion-icon> Cumbaya</h5>
+                                        <p class="card-text text-muted small">
+                                            Valle con clima privilegiado y gran oferta de restaurantes,
+                                            centros comerciales y urbanizaciones cerradas.</p>
+                                        <p class="precio fw-bold mb-3">Desde USD 95,000</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--VALLE-->
+                            <div class="col-12 col-md-6">
+                                <div class="card tarjeta h-100 border-0">
+                                    <img src="img/valledeloschillos.jpeg" class="card-img-top imagen" alt="Valle de los Chillos">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><ion-icon name="location-outline" class="me-2 icono-dorado"></ion-icon> Valle de los Chillos</h5>
+                                        <p class="card-text text-muted small">
+                                            Tranquilidad, naturaleza y crecimiento. Casas con jardin a precios
+                                            accesibles, a 30 minutos del centro.</p>
+                                        <p class="precio fw-bold mb-3">Desde USD 72,000</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!--BOTON DE BUSQUEDA-->
+                <button class="carousel-control-prev retroceso" type="button" data-bs-target="#carruselZonas" data-bs-slide="prev">
+                    <ion-icon name="chevron-back-outline" class="flecha"></ion-icon><span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next avance" type="button" data-bs-target="#carruselZonas" data-bs-slide="next">
+                    <ion-icon name="chevron-forward-outline" class="flecha"></ion-icon><span class="visually-hidden">Siguiente</span>
+                </button>
+
+            </div>
+
+        </div>
+    </div> <!--CIERRE SECCION ZONAS DESTACADAS-->
+
+    <!--SECCION5: ESTILO DE VIDA-->
+    <div id="estilovida" class="py-5 fondooscuro">
+        <div class="container">
+
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="encabezado texto-crema">Cuál es tu estilo de vida?</h2>
+                    <p class="texto-opaco">Encuentra la propiedad ideal según tus prioridades</p>
+                    <div class="divisor mx-auto"></div>
+                </div>
+            </div>
+
+            <!--TARJETAS-->
+            <div class="row g-4">
+
+                <!--TARJETA1: VIDAURBANA-->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card opcion text-center border-0 h-100">
+                        <div class="card-body py-4">
+                            <div class="icono mb-3"><ion-icon name="business-outline" class="icono-grande"></ion-icon></div>
+                            <h5 class="card-title texto-crema">Vida urbana</h5>
+                            <p class="card-text texto-opaco small">
+                                Cerca de todo. Transporte, comercio, trabajo y entretenimiento
+                                a pocos minutos de casa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!--TARJETA2: NATURALEZA-->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card opcion text-center border-0 h-100">
+                        <div class="card-body py-4">
+                            <div class="icono mb-3"><ion-icon name="leaf-outline" class="icono-grande"></ion-icon></div>
+                            <h5 class="card-title texto-crema">Naturaleza</h5>
+                            <p class="card-text texto-opaco small">
+                                Aire puro, vistas verdes y tranquilidad. Propiedades en valles
+                                y zonas fuera del ruido de la ciudad.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!--TARJETA3: INVERSION-->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card opcion text-center border-0 h-100">
+                        <div class="card-body py-4">
+                            <div class="icono mb-3"><ion-icon name="trending-up-outline" class="icono-grande"></ion-icon></div>
+                            <h5 class="card-title texto-crema">Inversión</h5>
+                            <p class="card-text texto-opaco small">
+                                Zonas de alto rendimiento en renta y plusvalia. Ideal para
+                                compradores que buscan retorno a mediano plazo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!--TARJETA4: FAMILIAR-->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="card opcion text-center border-0 h-100">
+                        <div class="card-body py-4">
+                            <div class="icono mb-3"><ion-icon name="home-outline" class="icono-grande"></ion-icon></div>
+                            <h5 class="card-title texto-crema">Familiar</h5>
+                            <p class="card-text texto-opaco small">
+                                Espacios amplios, urbanizaciones seguras, colegios cercanos
+                                y áreas de juego para los más pequeños.</p>
+                        </div>
+                    </div>
+                </div> 
+
+            </div>
+
+        </div>
+    </div> <!--CIERRE SECCION ESTILO DE VIDA-->
+
+    <!--SECCION6: DESTACADAS-->
+    <div id="destacadas" class="py-5 fondo-crema">
+        <div class="container">
+
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="encabezado" style="color: black;">Propiedades destacadas</h2>
+                    <p class="text-muted">Selección especial de nuestros asesores</p>
+                    <div class="divisor mx-auto"></div>
+                </div>
+            </div>
+
+            <!--CARRUSELES-->
+            <div id="carruselPropiedades" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+                <div class="carousel-inner">
+
+                    <!--CARRUSEL1-->
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-8 col-lg-6">
+                                <div class="card ficha border-0">
+                                    <div class="sello fondo-marino">Destacada</div>
+                                    <img src="img/suitedestacada.jpeg" class="card-img-top foto" alt="Suite La Carolina">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="card-title mb-0">Suite moderna - La Carolina</h5>
+                                            <span class="monto">USD 95,000</span>
+                                        </div>
+                                        <p class="text-muted small mb-3"><ion-icon name="location-outline" class="me-1"></ion-icon>La Carolina, Quito Norte</p>
+                                        <div class="datos d-flex gap-3 mb-3">
+                                            <span class="rasgo"><ion-icon name="bed-outline" class="me-1"></ion-icon> 2 dorm</span>
+                                            <span class="rasgo"><ion-icon name="resize-outline" class="me-1"></ion-icon> 85 m2</span>
+                                            <span class="rasgo"><ion-icon name="water-outline" class="me-1"></ion-icon> 2 baños</span>
+                                        </div>
+                                        <a href="#contacto" class="btn w-100 boton-dorado">Ver detalles</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--CARRUSEL2-->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-8 col-lg-6">
+                                <div class="card ficha border-0">
+                                    <div class="sello fondo-marino">En oferta</div>
+                                    <img src="img/penthouseoferta.jpeg" class="card-img-top foto" alt="Penthouse Gonzalez Suarez">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="card-title mb-0">Penthouse - Gonzalez Suarez</h5>
+                                            <span class="monto">USD 280,000</span>
+                                        </div>
+                                        <p class="text-muted small mb-3"><ion-icon name="location-outline" class="me-1"></ion-icon>Gonzalez Suarez, Quito</p>
+                                        <div class="datos d-flex gap-3 mb-3">
+                                            <span class="rasgo"><ion-icon name="bed-outline" class="me-1"></ion-icon> 3 dorm</span>
+                                            <span class="rasgo"><ion-icon name="resize-outline" class="me-1"></ion-icon> 210 m2</span>
+                                            <span class="rasgo"><ion-icon name="water-outline" class="me-1"></ion-icon> 3 baños</span>
+                                        </div>
+                                        <a href="#contacto" class="btn w-100 boton-dorado">Ver detalles</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--CARRUSEL3-->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-8 col-lg-6">
+                                <div class="card ficha border-0">
+                                    <div class="sello fondo-marino">Nueva</div>
+                                    <img src="img/casajardincumbaya.jpeg" class="card-img-top foto" alt="Casa en Cumbaya">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="card-title mb-0">Casa con jardin - Cumbaya</h5>
+                                            <span class="monto">USD 165,000</span>
+                                        </div>
+                                        <p class="text-muted small mb-3"><ion-icon name="location-outline" class="me-1"></ion-icon>Cumbaya, Quito Valle</p>
+                                        <div class="datos d-flex gap-3 mb-3">
+                                            <span class="rasgo"><ion-icon name="bed-outline" class="me-1"></ion-icon> 4 dorm</span>
+                                            <span class="rasgo"><ion-icon name="resize-outline" class="me-1"></ion-icon> 180 m2</span>
+                                            <span class="rasgo"><ion-icon name="water-outline" class="me-1"></ion-icon> 3 baños</span>
+                                        </div>
+                                        <a href="#contacto" class="btn w-100 boton-dorado">Ver detalles</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--CARRUSEL4-->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-8 col-lg-6">
+                                <div class="card ficha border-0">
+                                    <div class="sello fondo-marino">Popular</div>
+                                    <img src="img/deptovalledeloschillos.jpeg" class="card-img-top foto" alt="Departamento Valle de los Chillos">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="card-title mb-0">Departamento - Valle de los Chillos</h5>
+                                            <span class="monto">USD 72,000</span>
+                                        </div>
+                                        <p class="text-muted small mb-3"><ion-icon name="location-outline" class="me-1"></ion-icon>Valle de los Chillos</p>
+                                        <div class="datos d-flex gap-3 mb-3">
+                                            <span class="rasgo"><ion-icon name="bed-outline" class="me-1"></ion-icon> 2 dorm</span>
+                                            <span class="rasgo"><ion-icon name="resize-outline" class="me-1"></ion-icon> 70 m2</span>
+                                            <span class="rasgo"><ion-icon name="water-outline" class="me-1"></ion-icon> 1 baño</span>
+                                        </div>
+                                        <a href="#contacto" class="btn w-100 boton-dorado">Ver detalles</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!--INDICADORES DEL CARRUSEL-->
+                <button class="carousel-control-prev" type="button" data-bs-target="#carruselPropiedades" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carruselPropiedades" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </div>
+    </div> <!--CIERRE SECCION DESTACADAS-->
+
+    <!--SECCION7: PROPIEDADES-->
+    <div id="propiedades" class="py-5 fondo-oscuro">
+        <div class="container">
+
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h2 class="encabezado texto-crema">Todas las propiedades</h2>
+                    <p class="texto-opaco">Explora nuestra oferta completa en Quito</p>
+                    <div class="divisor"></div>
+                </div>
+            </div>
+
+            <div class="row g-4" id="resultados">
+
+                <!--PROPIEDAD1-->
+                <div class="col-12 col-sm-6 col-lg-4 propiedad" data-zona="carolina" data-tipo="departamento" data-precio="88000">
+                    <div class="card bloque border-0 h-100">
+                    <img src="img/depto1.jpeg" class="card-img-top miniatura" alt="Propiedad 1">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge fondo-marino texto-dorado">Departamento</span>
+                                <small class="texto-opaco">La Carolina</small>
+                            </div>
+                            <h6 class="card-title mt-2 texto-crema">Departamento 2 dorm - Norte</h6>
+                            <p class="valor fw-bold mt-auto">USD 88,000</p>
+                            <div class="medidas texto-opaco small mb-3">
+                                <ion-icon name="bed-outline" class="me-1"></ion-icon> 2 dorm
+                                <span class="mx-2">|</span>
+                                <ion-icon name="resize-outline" class="me-1"></ion-icon> 90 m2
+                                <span class="mx-2">|</span>
+                                <ion-icon name="water-outline" class="me-1"></ion-icon> 2 baños
+                            </div>
+                            <a href="#contacto" class="btn btn-sm boton-contorno">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!--PROPIEDAD2-->
+                <div class="col-12 col-sm-6 col-lg-4 propiedad" data-zona="suarez" data-tipo="penthouse" data-precio="320000">
+                    <div class="card bloque border-0 h-100">
+                        <img src="img/penthouse.jpeg" class="card-img-top miniatura" alt="Propiedad 2">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge fondo-marino texto-dorado">Penthouse</span>
+                                <small class="texto-opaco">Gonzalez Suarez</small>
+                            </div>
+                            <h6 class="card-title mt-2 texto-crema">Penthouse con terraza privada</h6>
+                            <p class="valor fw-bold mt-auto">USD 320,000</p>
+                            <div class="medidas texto-opaco small mb-3">
+                                <ion-icon name="bed-outline" class="me-1"></ion-icon> 3 dorm
+                                <span class="mx-2">|</span>
+                                <ion-icon name="resize-outline" class="me-1"></ion-icon> 240 m2
+                                <span class="mx-2">|</span>
+                                <ion-icon name="water-outline" class="me-1"></ion-icon> 3 baños
+                            </div>
+                            <a href="#contacto" class="btn btn-sm boton-contorno">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!--PROPIEDAD3-->
+                <div class="col-12 col-sm-6 col-lg-4 propiedad" data-zona="cumbaya" data-tipo="casa" data-precio="175000">
+                    <div class="card bloque border-0 h-100">
+                        <img src="img/casacumbaya.jpeg" class="card-img-top miniatura" alt="Propiedad 3">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge fondo-marino texto-dorado">Casa</span>
+                                <small class="texto-opaco">Cumbaya</small>
+                            </div>
+                            <h6 class="card-title mt-2 texto-crema">Casa en condominio cerrado</h6>
+                            <p class="valor fw-bold mt-auto">USD 175,000</p>
+                            <div class="medidas texto-opaco small mb-3">
+                                <ion-icon name="bed-outline" class="me-1"></ion-icon> 3 dorm
+                                <span class="mx-2">|</span>
+                                <ion-icon name="resize-outline" class="me-1"></ion-icon> 160 m2
+                                <span class="mx-2">|</span>
+                                <ion-icon name="water-outline" class="me-1"></ion-icon> 2 baños
+                            </div>
+                            <a href="#contacto" class="btn btn-sm boton-contorno">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+
+                    <!--PROPIEDAD4-->
+                <div class="col-12 col-sm-6 col-lg-4 propiedad" data-zona="chillos" data-tipo="departamento" data-precio="74000">
+                    <div class="card bloque border-0 h-100">
+                        <img src="img/deptovalle.jpeg" class="card-img-top miniatura" alt="Propiedad 4">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge fondo-marino texto-dorado">Departamento</span>
+                                <small class="texto-opaco">Valle de los Chillos</small>
+                            </div>
+                            <h6 class="card-title mt-2 texto-crema">Departamento entrada propia</h6>
+                            <p class="valor fw-bold mt-auto">USD 74,000</p>
+                            <div class="medidas texto-opaco small mb-3">
+                                <ion-icon name="bed-outline" class="me-1"></ion-icon> 2 dorm
+                                <span class="mx-2">|</span>
+                                <ion-icon name="resize-outline" class="me-1"></ion-icon> 75 m2
+                                <span class="mx-2">|</span>
+                                <ion-icon name="water-outline" class="me-1"></ion-icon> 1 baño
+                            </div>
+                            <a href="#contacto" class="btn btn-sm boton-contorno">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!--PROPIEDAD5-->
+                <div class="col-12 col-sm-6 col-lg-4 propiedad" data-zona="carolina" data-tipo="departamento" data-precio="62000">
+                    <div class="card bloque border-0 h-100">
+                        <img src="img/suitenorte.jpeg" class="card-img-top miniatura" alt="Propiedad 5">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge fondo-marino texto-dorado">Suite</span>
+                                <small class="texto-opaco">La Carolina</small>
+                            </div>
+                            <h6 class="card-title mt-2 texto-crema">Suite ejecutiva con parqueadero</h6>
+                            <p class="valor fw-bold mt-auto">USD 62,000</p>
+                            <div class="medidas texto-opaco small mb-3">
+                                <ion-icon name="bed-outline" class="me-1"></ion-icon> 1 dorm
+                                <span class="mx-2">|</span>
+                                <ion-icon name="resize-outline" class="me-1"></ion-icon> 55 m2
+                                <span class="mx-2">|</span>
+                                <ion-icon name="water-outline" class="me-1"></ion-icon> 1 baño
+                            </div>
+                            <a href="#contacto" class="btn btn-sm boton-contorno">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!--PROPIEDAD6-->
+                <div class="col-12 col-sm-6 col-lg-4 propiedad" data-zona="cumbaya" data-tipo="casa" data-precio="230000">
+                    <div class="card bloque border-0 h-100">
+                        <img src="img/casagrande.jpeg" class="card-img-top miniatura" alt="Propiedad 6">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="badge fondo-marino texto-dorado">Casa</span>
+                                <small class="texto-opaco">Cumbaya</small>
+                            </div>
+                            <h6 class="card-title mt-2 texto-crema">Casa amplia con piscina</h6>
+                            <p class="valor fw-bold mt-auto">USD 230,000</p>
+                            <div class="medidas texto-opaco small mb-3">
+                                <ion-icon name="bed-outline" class="me-1"></ion-icon> 4 dorm
+                                <span class="mx-2">|</span>
+                                <ion-icon name="resize-outline" class="me-1"></ion-icon> 320 m2
+                                <span class="mx-2">|</span>
+                                <ion-icon name="water-outline" class="me-1"></ion-icon> 4 baños
+                            </div>
+                            <a href="#contacto" class="btn btn-sm boton-contorno">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!--ENLACE DIRECTO AL FORMULARIO-->
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <a href="#contacto" class="btn boton-contorno px-5"><ion-icon name="list-outline" class="me-2"></ion-icon> Ver todas las propiedades</a>
+                </div>
+            </div>
+
+        </div>
+    </div> <!--CIERRE SECCION PROPIEDADES-->
+
+    <br>
+    <!--SECCION8: TESTIMONIOS-->
+    <div id="testimonios" class="py-5 fondo-marino">
+        <div class="container">
+
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="encabezado texto-crema">Lo que dicen nuestros clientes</h2>
+                    <p class="texto-opaco">Experiencias reales de personas que confiaron en nosotros</p>
+                    <div class="divisor mx-auto"></div>
+                </div>
+            </div>
+
+            <!--CARRUSELES-->
+            <div id="comentarios" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-inner">
+
+                    <!--TESTIMONIO1-->
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-8 col-lg-6">
+                                <div class="card opinion border-0 text-center p-4">
+                                    <ion-icon name="person-circle-outline" class="icono-avatar"></ion-icon>
+                                    <p class="cita mb-3">
+                                        "El equipo de CSH Inmobiliaria nos ayudo a encontrar el departamento
+                                        perfecto en La Carolina. El proceso fue rápido y totalmente transparente. Muy recomendados."
+                                    </p>
+                                    <div class="autor fw-bold texto-crema">Maria Fernanda Lopez</div>
+                                    <div class="texto-opaco small">Cliente - La Carolina</div>
+                                    <div class="mt-2">
+                                        <ion-icon name="star" class="texto-dorado"></ion-icon>
+                                        <ion-icon name="star" class="texto-dorado"></ion-icon>
+                                        <ion-icon name="star" class="texto-dorado"></ion-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--TESTIMONIO2-->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-8 col-lg-6">
+                                <div class="card opinion border-0 text-center p-4">
+                                    <ion-icon name="person-circle-outline" class="icono-avatar"></ion-icon>
+                                    <p class="cita mb-3">
+                                        "Buscaba una inversión en Cumbaya y gracias a su asesoramiento encontre
+                                        una propiedad con excelente plusvalia. La gestión legal fue impecable."
+                                    </p>
+                                    <div class="autor fw-bold texto-crema">Carlos Andres Vega</div>
+                                    <div class="texto-opaco small">Inversionista - Cumbaya</div>
+                                    <div class="mt-2">
+                                        <ion-icon name="star" class="texto-dorado"></ion-icon>
+                                        <ion-icon name="star" class="texto-dorado"></ion-icon>
+                                        <ion-icon name="star-outline" class="texto-dorado"></ion-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--TESTIMONIO3-->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-12 col-md-8 col-lg-6">
+                                <div class="card opinion border-0 text-center p-4">
+                                    <ion-icon name="person-circle-outline" class="icono-avatar"></ion-icon>
+                                    <p class="cita mb-3">
+                                        "Vinimos desde Guayaquil sin conocer Quito y el equipo nos
+                                        oriento perfectamente. En tres semanas ya teniamos nuestra casa
+                                        en el Valle de los Chillos."
+                                    </p>
+                                    <div class="autor fw-bold texto-crema">Patricia Mora</div>
+                                    <div class="texto-opaco small">Compradora - Valle de los Chillos</div>
+                                    <div class="mt-2">
+                                        <ion-icon name="star" class="texto-dorado"></ion-icon>
+                                        <ion-icon name="star" class="texto-dorado"></ion-icon>
+                                        <ion-icon name="star" class="texto-dorado"></ion-icon>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!--INDICADORES DEL CARRUSEL-->
+                <div class="carousel-indicators puntos">
+                    <button type="button" data-bs-target="#comentarios" data-bs-slide-to="0" class="active" aria-label="Testimonio 1"></button>
+                    <button type="button" data-bs-target="#comentarios" data-bs-slide-to="1" aria-label="Testimonio 2"></button>
+                    <button type="button" data-bs-target="#comentarios" data-bs-slide-to="2" aria-label="Testimonio 3"></button>
+                </div>
+
+            </div>
+        </div>
+    </div> <!--CIERRE SECCION TESTIMONIOS-->
+
+    <!--SECCION9: FORMULARIO-->
+    <div id="contacto" class="py-5 fondo-crema">
+        <div class="container">
+
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2 class="encabezado" style="color: black;">Contacta con un asesor</h2>
+                    <p class="text-muted">Completa el formulario y te llamamos en menos de 24 horas</p>
+                    <div class="divisor mx-auto"></div>
+                </div>
+            </div>
+
+            <!--FORMULARIO-->
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-9">
+                    <div class="card border-0 shadow-sm p-4 formulario">
+
+                        <!--DATOS PERSONALES-->
+                        <div class="mb-4">
+                            <h5 class="rotulo mb-3">
+                                <ion-icon name="person-outline" class="icono-dorado me-2"></ion-icon>
+                                Datos personales
+                            </h5>
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="nombre">Nombres completos</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="correo">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="correo" name="correo" placeholder="correo@ejemplo.com">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="telefono">WhatsApp</label>
+                                    <input type="text" class="form-control" id="telefono" name="telefono" placeholder="+593 99 999 9999">
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="ciudad">Ciudad actual</label>
+                                    <input type="text" class="form-control" id="ciudad" name="ciudad" placeholder="Ej. Quito">
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!--PREFERENCIAS-menu despeglable-->
+                        <div>
+                            <h5 class="rotulo mb-3">
+                                <ion-icon name="options-outline" class="icono-dorado me-2"></ion-icon>
+                                Preferencias de propiedad
+                            </h5>
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="zona">Zona de interes</label>
+                                    <select class="form-select" id="zona" name="zona">
+                                        <option value="">Seleccione una zona</option>
+                                        <option value="carolina">La Carolina</option>
+                                        <option value="suarez">Gonzalez Suarez</option>
+                                        <option value="cumbaya">Cumbaya</option>
+                                        <option value="chillos">Valle de los Chillos</option>
+                                        <option value="cualquiera">Sin preferencia</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label" for="presupuesto">Presupuesto estimado</label>
+                                    <select class="form-select" id="presupuesto" name="presupuesto">
+                                        <option value="">Seleccione rango</option>
+                                        <option value="hasta100">Hasta USD 100,000</option>
+                                        <option value="100-200">USD 100,000 - 200,000</option>
+                                        <option value="200-350">USD 200,000 - 350,000</option>
+                                        <option value="mas350">Más de USD 350,000</option>
+                                    </select>
+                                </div>
+
+                                <!--PREFERENCIAS- radio button-->
+                                <div class="col-12">
+                                    <label class="form-label">Tipo de propiedad que busca</label>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tipoPropiedad" id="tipoDpto" value="departamento">
+                                            <label class="form-check-label" for="tipoDpto">Departamento</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tipoPropiedad" id="tipoCasa" value="casa">
+                                            <label class="form-check-label" for="tipoCasa">Casa</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tipoPropiedad" id="tipoPenth" value="penthouse">
+                                            <label class="form-check-label" for="tipoPenth">Penthouse</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="tipoPropiedad" id="tipoAny" value="cualquiera">
+                                            <label class="form-check-label" for="tipoAny">Sin preferencia</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--PREFERENCIAS-checkbox-->
+                                <div class="col-12">
+                                    <label class="form-label">Servicios adicionales de interes</label>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="chkParqueadero">
+                                            <label class="form-check-label" for="chkParqueadero">Parqueadero</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="chkBodega">
+                                            <label class="form-check-label" for="chkBodega">Bodega</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="chkPiscina">
+                                            <label class="form-check-label" for="chkPiscina">Piscina</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="chkGym">
+                                            <label class="form-check-label" for="chkGym">Gimnasio</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="chkTerr">
+                                            <label class="form-check-label" for="chkTerr">Terraza</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!--BOTON DE SOLICITUD-->
+                                <div class="col-12 text-center mt-3">
+                                    <button type="submit" class="btn btn-lg px-5 boton-dorado" id="enviar">Enviar solicitud</button>
+                                    <p class="text-muted small mt-2">
+                                        Un asesor se pondrá en contacto contigo en menos de 24 horas.</p>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div> <!--CIERRE SECCION FORMULARIO-->
+
+    <!--SECCION10: PIE DE PAGINA-->
+    <footer class="pie py-5">
+        <div class="container">
+            <div class="row g-4">
+
+                <!--REDES-->
+                <div class="col-12 col-md-4">
+                    <h5 class="etiqueta mb-3"><ion-icon name="business-outline" class="me-2 icono-dorado"></ion-icon>CSH Inmobiliaria</h5>
+                    <p class="texto-opaco small">
+                        Más de 15 años ayudando a familias y empresas a encontrar
+                        su espacio ideal en Quito y los valles aledaños.
+                    </p>
+
+                    <div class="redes mt-3">
+                        <a href="https://www.instagram.com/csh_inmobiliaria?igsh=MXc1b3JrdzM0Nm9leg==" target="instagram" class="texto-opaco me-3 fs-5 enlace-red">
+                            <ion-icon name="logo-instagram"></ion-icon>
+                        </a>
+                        <a href="https://wa.me/593960271469" target="whatsapp" class="texto-opaco me-3 fs-5 enlace-red">
+                            <ion-icon name="logo-whatsapp"></ion-icon>
+                        </a>
+                    </div>
+                </div>
+
+                <!--CONTACTO-->
+                <div class="col-12 col-md-4">
+                    <h6 class="etiqueta mb-3">Contacto</h6>
+                    <ul class="list-unstyled lista texto-opaco small">
+                        <li class="mb-2"><ion-icon name="call-outline" class="icono-dorado me-2"></ion-icon>+593 98 929 6647</li>
+                        <li class="mb-2"><ion-icon name="time-outline" class="icono-dorado me-2"></ion-icon>Lunes a viernes: 9h00 - 18h00</li>
+                    </ul>
+                </div>
+
+                <!--ZONAS-->
+                <div class="col-12 col-md-4">
+                    <h6 class="etiqueta mb-3">Zonas que cubrimos</h6>
+                    <ul class="list-unstyled lista texto-opaco small">
+                        <li class="mb-1"><ion-icon name="chevron-forward-outline" class="icono-dorado me-2"></ion-icon>
+                            <a href="#zonas" class="texto-opaco text-decoration-none">La Carolina</a>
+                        </li>
+                        <li class="mb-1"><ion-icon name="chevron-forward-outline" class="icono-dorado me-2"></ion-icon>
+                            <a href="#zonas" class="texto-opaco text-decoration-none">Gonzalez Suarez</a>
+                        </li>
+                        <li class="mb-1"><ion-icon name="chevron-forward-outline" class="icono-dorado me-2"></ion-icon>
+                            <a href="#zonas" class="texto-opaco text-decoration-none">Cumbaya</a>
+                        </li>
+                        <li class="mb-1"><ion-icon name="chevron-forward-outline" class="icono-dorado me-2"></ion-icon>
+                            <a href="#zonas" class="texto-opaco text-decoration-none">Valle de los Chillos</a>
+                        </li>
+                    </ul>
+                    <a href="#portada" class="btn btn-sm boton-contorno mt-3">Regresar al inicio</a>
+                </div>
+
+            </div>
+
+            <div class="row mt-4 pt-3 border-top border-secondary">
+                <div class="col-12 text-center texto-opaco small">
+                    2026 CSH InmobiliariaEC. Todos los derechos reservados. Quito, Ecuador.
+                </div>
+            </div>
+
+        </div>
+    </footer> <!--CIERRE SECCION PIE DE PAGINA-->
+
+    <!--BOOTSTRAP-ICONOS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!--ENLACE JAVASCRIPT-->
+    <script src="js/funciones.js"></script>
+
+</body>
+</html>
